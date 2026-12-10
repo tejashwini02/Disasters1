@@ -1,140 +1,136 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My First Website</title>
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #141e30, #243b55);
-            color: white;
-            min-height: 100vh;
-        }
-
-        header {
-            padding: 25px 10%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        header h2 {
-            color: #00d4ff;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin-left: 20px;
-        }
-
-        nav a:hover {
-            color: #00d4ff;
-        }
-
-        .hero {
-            min-height: 75vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 30px;
-        }
-
-        .hero h1 {
-            font-size: 50px;
-            margin-bottom: 20px;
-        }
-
-        .hero span {
-            color: #00d4ff;
-        }
-
-        .hero p {
-            font-size: 18px;
-            color: #ddd;
-            margin-bottom: 30px;
-        }
-
-        button {
-            padding: 14px 30px;
-            border: none;
-            border-radius: 30px;
-            background: #00d4ff;
-            color: #141e30;
-            font-size: 16px;
-            cursor: pointer;
-            font-weight: bold;
-        }
-
-        button:hover {
-            background: white;
-            transform: scale(1.05);
-        }
-
-        footer {
-            text-align: center;
-            padding: 20px;
-            color: #aaa;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1019">
+  <meta name="description" content="Autonomous emergency response and supply chain logistics command center">
+  <title>Relief Swarm — Mission Control</title>
+  <link rel="stylesheet" href="/style.css">
 </head>
-
 <body>
-
-    <header>
-        <h2>My Website</h2>
-
-        <nav>
-            <a href="#">Home</a>
-            <a href="#about">About</a>
-            <a href="#contact">Contact</a>
-        </nav>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Relief Swarm home">
+        <span class="brand-mark"><span></span><span></span><span></span><span></span></span>
+        <span class="brand-copy"><strong>RELIEF<span>SWARM</span></strong><small>EMERGENCY OPERATIONS</small></span>
+      </a>
+      <div class="topbar-center"><span class="live-pulse"></span><span>HYDERABAD RESPONSE NETWORK</span><i></i><span id="clock">--:--:--</span></div>
+      <div class="topbar-right">
+        <span class="provider-pill"><span class="provider-dot"></span><span id="provider-label">MOCK LLM</span></span>
+        <button class="briefing-button" id="briefing-button" type="button"><span>✦</span> AI Briefing</button>
+        <div class="operator"><span class="operator-avatar">OC</span><span><b>OPERATOR</b><small>Command staff</small></span></div>
+      </div>
     </header>
 
-    <section class="hero">
-        <h1>Hello, I'm <span>Developer!</span></h1>
+    <main>
+      <section class="page-heading">
+        <div><div class="eyebrow"><span class="tiny-square"></span> NATIONAL DISASTER RESPONSE NETWORK <span class="heading-slash">/</span> TELANGANA</div>
+          <h1>Mission <span>Control</span></h1>
+          <p>Autonomous relief coordination <span class="sub-separator">·</span> <span id="last-updated">Connecting to command network…</span></p>
+        </div>
+        <div class="weather-chip"><span class="weather-icon">⛅</span><span><b>HYDERABAD</b><small><span id="temperature-display">29°C</span> <i>·</i> <span id="weather-condition">Light rain</span> <i>·</i> <span id="humidity-display">74%</span> humidity</small></span><span class="weather-divider"></span><span class="weather-wind">↗ <span id="wind-speed">12</span> km/h</span></div>
+      </section>
 
-        <p>Welcome to my first website using HTML and CSS.</p>
+      <section class="metrics" aria-label="Live response metrics">
+        <article class="metric-card metric-urgent"><div class="metric-top"><span>ACTIVE SOS</span><span class="metric-icon alert-icon">!</span></div><div class="metric-value" id="metric-active">—<small> requests</small></div><div class="metric-foot"><span class="metric-live"></span> Live response queue</div></article>
+        <article class="metric-card"><div class="metric-top"><span>SUPPLIES DELIVERED</span><span class="metric-icon">↗</span></div><div class="metric-value" id="metric-delivered">—<small> consignments</small></div><div class="metric-foot"><span class="metric-neutral">TODAY</span> Relief successfully delivered</div></article>
+        <article class="metric-card"><div class="metric-top"><span>FLEET UTILIZATION</span><span class="metric-icon">⌁</span></div><div class="metric-value" id="metric-fleet">—<small>%</small></div><div class="metric-foot"><span class="metric-neutral" id="fleet-count">— / 8 ACTIVE</span><span class="mini-progress"><i id="fleet-progress"></i></span></div></article>
+        <article class="metric-card"><div class="metric-top"><span>AVG RESPONSE TIME</span><span class="metric-icon">◷</span></div><div class="metric-value" id="metric-response">—<small> min</small></div><div class="metric-foot"><span class="metric-good">↘ OPTIMIZING</span> Across delivered requests</div></article>
+      </section>
 
-        <p>chitti</p>
-        
-        <button onclick="showMessage()">
-            Click Me
-        </button>
-    </section>
+      <section class="workspace-grid">
+        <aside class="left-column">
+          <section class="panel command-panel">
+            <div class="panel-heading"><div><span class="section-index">01</span><h2>Command deck</h2></div><span class="live-badge"><i></i> LIVE</span></div>
+            <p class="panel-description">Inject a scenario and watch the swarm respond.</p>
+            <div class="scenario-list">
+              <button class="scenario-button flood-button" data-action="flood" type="button"><span class="scenario-icon flood-icon">≋</span><span><b>Trigger flash flood</b><small>Block Highway 4 · reroute fleet</small></span><span class="scenario-arrow">↗</span></button>
+              <button class="scenario-button sos-button" data-action="sos" type="button"><span class="scenario-icon sos-icon">✚</span><span><b>Spawn critical SOS</b><small>Medical + water · shelter</small></span><span class="scenario-arrow">↗</span></button>
+              <button class="scenario-button stock-button" data-action="deplete" type="button"><span class="scenario-icon stock-icon">▤</span><span><b>Deplete supplier stock</b><small>Test secondary sourcing</small></span><span class="scenario-arrow">↗</span></button>
+            </div>
+            <div class="control-divider"></div>
+            <div class="simulation-label"><span>SIMULATION LOOP</span><span class="sim-status"><i id="sim-indicator"></i><b id="sim-state">RUNNING</b></span></div>
+            <div class="playback-controls"><button class="play-toggle" id="play-toggle" type="button" aria-label="Pause simulation"><span id="play-icon">Ⅱ</span></button><span class="play-copy"><b id="play-title">Autonomous dispatch</b><small id="play-detail">Agents active · every 2.5s</small></span><div class="speed-control"><span>SPEED</span><select id="speed-select" aria-label="Simulation speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></div></div>
+          </section>
 
-    <section id="about" style="text-align:center; padding:30px;">
-        <h2>About Me</h2>
-        <p style="margin-top:15px;">
-            I am learning web development and building amazing projects.
-        </p>
-    </section>
+          <section class="panel agents-panel">
+            <div class="panel-heading"><div><span class="section-index">02</span><h2>Swarm agents</h2></div><span class="agent-total">04 ONLINE</span></div>
+            <div class="agent-roster">
+              <div class="agent-row"><span class="agent-symbol sentinel-symbol">⌁</span><span><b>Sentinel</b><small>Weather & hazards</small></span><span class="agent-health"><i></i>ACTIVE</span></div>
+              <div class="agent-row"><span class="agent-symbol inventory-symbol">▤</span><span><b>Inventory</b><small>Stock & suppliers</small></span><span class="agent-health"><i></i>ACTIVE</span></div>
+              <div class="agent-row"><span class="agent-symbol pathfinder-symbol">⌖</span><span><b>Pathfinder</b><small>Dynamic routing</small></span><span class="agent-health"><i></i>ACTIVE</span></div>
+              <div class="agent-row"><span class="agent-symbol dispatch-symbol">➤</span><span><b>Dispatcher</b><small>Fleet coordination</small></span><span class="agent-health"><i></i>ACTIVE</span></div>
+            </div>
+          </section>
 
-    <section id="contact" style="text-align:center; padding:30px;">
-        <h2>Contact Me</h2>
-        <p style="margin-top:15px;">Email: example@gmail.com</p>
-    </section>
+          <section class="panel fleet-panel">
+            <div class="panel-heading"><div><span class="section-index">03</span><h2>Fleet status</h2></div><span class="fleet-total" id="fleet-summary">08 UNITS</span></div>
+            <div class="fleet-list" id="fleet-list"></div>
+          </section>
+          <button class="reset-button" id="reset-button" type="button">↺ &nbsp; Reset simulation</button>
+        </aside>
 
-    <footer>
-        <p>&copy; 2026 My Website. All Rights Reserved.</p>
-    </footer>
+        <section class="map-panel" aria-label="Interactive Hyderabad response map">
+          <div class="map-topbar"><div class="map-title"><span class="map-pin">⌖</span><span><b>RESPONSE MAP</b><small>HYDERABAD, TELANGANA <i>·</i> 17.3850° N, 78.4867° E</small></span></div><div class="map-top-actions"><span class="map-layer-tag"><i></i> LIVE FEED</span><button class="map-expand" id="map-expand" type="button" aria-label="Toggle full screen">⛶</button></div></div>
+          <div class="map-stage" id="map-stage">
+            <svg class="map-svg" id="map-svg" viewBox="0 0 1000 760" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Hyderabad suppliers, relief camps, hazards, and active vehicle routes">
+              <defs>
+                <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke="#1b2935" stroke-width=".65"/></pattern>
+                <pattern id="floodHatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line y2="9" stroke="#fb6c5e" stroke-width="1.5" opacity=".34"/></pattern>
+                <filter id="softGlow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                <filter id="vehicleGlow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                <marker id="routeArrow" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#70d5b3"/></marker>
+              </defs>
+              <rect width="1000" height="760" fill="#0c151d"/><rect width="1000" height="760" fill="url(#grid)" opacity=".8"/>
+              <g class="districts">
+                <path d="M0 100 200 72 285 157 238 247 80 273 0 220Z"/><path d="m285 157 95-95 166 53 24 106-114 80-218-54Z"/>
+                <path d="m570 110 142-82 155 79-47 136-250-22Z"/><path d="m650 221 170 22 148 105-45 166-167 42-133-123Z"/>
+                <path d="m235 247 218 54 28 166-137 104-229-30-35-185Z"/><path d="m444 467 179-34 133 123-66 144-215 27-131-93Z"/>
+                <path d="m0 548 115-7 229 30 131 93-23 96H0Z"/><path d="m688 700 66-144 167-42 79 75v171H665Z"/>
+              </g>
+              <g class="district-lines"><path d="M0 190 185 235 355 160 500 219 658 157 822 201 1000 173"/><path d="M110 0 152 156 92 298 151 440 120 600 178 760"/><path d="M355 0 378 151 447 288 430 451 493 625 512 760"/><path d="M800 0 774 177 835 328 787 512 843 687"/></g>
+              <path class="river-under" d="M-25 473C111 414 130 364 252 369S384 453 493 407s139-137 249-111 121 124 287 79"/><path class="river" d="M-25 473C111 414 130 364 252 369S384 453 493 407s139-137 249-111 121 124 287 79"/>
+              <g class="roads"><path d="M39 640C170 535 251 576 348 453S507 321 599 278 777 224 956 131"/><path d="M115 60C231 163 321 176 449 257S601 419 687 456 817 562 930 686"/><path d="M40 305C214 281 311 349 424 362S633 327 766 354 904 393 996 448"/><path d="M251 729C324 605 370 517 463 425S580 274 623 90"/><path d="M813 40C769 171 746 243 778 346S831 499 803 716"/><path d="M28 531C154 472 239 471 333 405S527 287 675 262"/></g>
+              <g class="highways"><path d="M39 640C170 535 251 576 348 453S507 321 599 278 777 224 956 131"/><path d="M115 60C231 163 321 176 449 257S601 419 687 456 817 562 930 686"/></g>
+              <g class="road-labels"><text x="690" y="205">NH 65 · HIGHWAY 4</text><text x="283" y="576">INNER RING ROAD</text><text x="485" y="330">TANK BUND ROAD</text><text x="766" y="566">LB NAGAR HIGHWAY</text></g>
+              <g class="district-labels"><text x="385" y="157">KUKATPALLY</text><text x="693" y="274">SECUNDERABAD</text><text x="860" y="352">UPPAL</text><text x="482" y="402">MEHDIPATNAM</text><text x="610" y="490">OLD CITY</text><text x="850" y="521">LB NAGAR</text><text x="253" y="276">GACHIBOWLI</text><text x="388" y="738">SHAMSHABAD</text></g>
+              <g id="hazard-layer"></g><g id="route-layer"></g><g id="camp-layer"></g><g id="supplier-layer"></g><g id="vehicle-layer"></g>
+            </svg>
+            <div class="map-coordinate coordinate-top">17.50° N <span>·</span> SECUNDERABAD</div><div class="map-coordinate coordinate-bottom">17.25° N <span>·</span> SHAMSHABAD</div>
+            <div class="map-zoom"><button type="button" aria-label="Zoom in" id="zoom-in">+</button><button type="button" aria-label="Zoom out" id="zoom-out">−</button><button type="button" aria-label="Recenter map" id="map-recenter">⌖</button></div>
+            <div class="map-legend"><div><span class="legend-dot supplier-dot"></span> SUPPLIER</div><div><span class="legend-dot camp-dot"></span> RELIEF CAMP</div><div><span class="legend-dot vehicle-dot"></span> ACTIVE VEHICLE</div><div><span class="legend-flood"></span> FLOOD ZONE</div></div>
+            <div class="map-scale"><span></span> 5 km</div>
+          </div>
+          <div class="map-footer"><span><i class="map-footer-dot"></i><b id="map-vehicle-count">0</b> vehicles en route</span><span><b id="map-supplier-count">04</b> supply depots</span><span><b id="map-camp-count">06</b> relief camps</span><span class="map-footer-right">MAP DATA <b>SIMULATED</b></span></div>
+          <div class="map-tooltip" id="map-tooltip" hidden></div>
+        </section>
 
-    <script>
-        function showMessage() {
-            alert("Welcome to my website!");
-        }
-    </script>
-
+        <aside class="right-column">
+          <section class="panel activity-panel">
+            <div class="panel-heading activity-heading"><div><span class="section-index">04</span><h2>Agent activity</h2></div><span class="stream-badge"><i></i> STREAMING</span></div>
+            <p class="panel-description">Real-time inter-agent decisions <span class="stream-bars"><i></i><i></i><i></i></span></p>
+            <div class="feed-filters" role="group" aria-label="Filter activity"><button class="filter-chip selected" data-filter="all" type="button">All <span id="event-count">00</span></button><button class="filter-chip" data-filter="agents" type="button">Agents</button><button class="filter-chip" data-filter="alerts" type="button">Alerts</button></div>
+            <div class="event-feed" id="event-feed" aria-live="polite"><div class="feed-loading"><span class="loading-spinner"></span> Connecting to agent bus…</div></div>
+            <div class="feed-footer"><span class="feed-connection"><i></i> SECURE EVENT BUS</span><button id="clear-feed" type="button">CLEAR FEED</button></div>
+          </section>
+          <section class="panel supply-panel">
+            <div class="panel-heading"><div><span class="section-index">05</span><h2>Regional inventory</h2></div><span class="inventory-units">4 DEPOTS</span></div>
+            <div class="inventory-list" id="inventory-list"></div>
+            <div class="inventory-foot"><span><i></i> Inventory synced</span><span id="inventory-time">just now</span></div>
+          </section>
+          <section class="panel priority-panel">
+            <div class="panel-heading"><div><span class="section-index">06</span><h2>Priority requests</h2></div><span class="request-total" id="request-total">— OPEN</span></div>
+            <div class="request-list" id="request-list"></div>
+          </section>
+        </aside>
+      </section>
+    </main>
+    <footer class="footer"><span>RELIEF<span>SWARM</span> <i>·</i> DISASTER RESPONSE & LOGISTICS NETWORK</span><span>SWARM CORE <b>v1.0.0</b> <i>·</i> ALL SYSTEMS OPERATIONAL</span></footer>
+    <div class="toast-region" id="toast-region" aria-live="polite"></div>
+    <dialog class="briefing-dialog" id="briefing-dialog"><form method="dialog"><button class="dialog-close" aria-label="Close">×</button></form><span class="section-index">SWARM INTELLIGENCE</span><h2>Strategic briefing</h2><p id="briefing-copy">Requesting a fresh operational summary…</p><div class="briefing-source" id="briefing-source"></div></dialog>
+  </div>
+  <script src="/app.js" defer></script>
 </body>
 </html>
